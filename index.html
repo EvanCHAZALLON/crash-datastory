@@ -4,13 +4,440 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CRASH: Comparing Recessions Across Sectors and History</title>
+  <meta name="description" content="Can you hide from a crash? How 2000, 2008 and 2020 hit the twelve sectors of the US stock market.">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+  <script src="assets/js/game.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>CRASH</h1>
-    <p>Comparing Recessions Across Sectors and History.</p>
-  </main>
-  <script src="assets/js/main.js"></script>
+
+<div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+
+<nav class="side-nav" aria-label="Sections">
+  <ol>
+    <li><a href="#hook"><b>01</b><span>Where would you hide?</span></a></li>
+    <li><a href="#setup"><b>02</b><span>Three crashes</span></a></li>
+    <li><a href="#who-fell"><b>03</b><span>Who fell the most?</span></a></li>
+    <li><a href="#shelter"><b>04</b><span>Was any sector safe?</span></a></li>
+    <li><a href="#timing"><b>05</b><span>Could you get out?</span></a></li>
+    <li><a href="#together"><b>06</b><span>Why spreading failed</span></a></li>
+    <li><a href="#answer"><b>07</b><span>The answer</span></a></li>
+    <li><a href="#limits"><b>08</b><span>Limits</span></a></li>
+  </ol>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">EPFL CS-401, Group 23, December 2026</p>
+    <h1>
+      <span class="crash-word" aria-hidden="true"><span>C</span><span>R</span><span>A</span><span>S</span><span>H</span></span>
+      <span class="visually-hidden">CRASH:</span>
+      <span class="hero-title">Comparing Recessions Across Sectors and History</span>
+    </h1>
+    <p class="hero-subtitle">Can you hide from a crash? How 2000, 2008 and 2020 hit the twelve sectors of the US stock market.</p>
+  </div>
+  <a class="scroll-cue" href="#hook">Start reading</a>
+</header>
+
+<main>
+
+<!-- 1. Hook -->
+<section id="hook" class="story-section">
+  <p class="kicker">01</p>
+  <h2>Where would you have hidden your savings?</h2>
+  <p>Imagine you had put your savings in US stocks at the top of the market, in March 2000. You could not stop the crash that was coming, but you could choose where your money sat. Make your choice.</p>
+
+  <!-- Game values: change from market peak to market bottom, cell 33; dollars = 10,000 x (1 + change) -->
+  <div class="game" data-game="dotcom">
+    <p class="game-date">10 March 2000. The market is at its top.</p>
+    <p class="game-prompt">You have <strong>$10,000</strong>. Where do you put it?</p>
+    <div class="game-tiles" role="group" aria-label="Choose where to put your money"></div>
+    <div class="game-result" aria-live="polite"></div>
+  </div>
+
+  <!-- Sources: cell 22 (S&P 500), cell 27 (Tech largest fall), cell 33 (sectors up or down from peak to bottom) -->
+  <p class="reveal">Now the real numbers behind the game. The first two are the 2000 crash everyone remembers. The last two say where your money really was, in 2000 and in the two crashes that followed.</p>
+
+  <figure class="meme" data-meme="not-stonks"><img src="assets/memes/not-stonks-web.jpg" alt="Not stonks meme" loading="lazy"></figure>
+  <div class="hook-tiles">
+    <div class="tile">
+      <p class="tile-number" data-count>−47.5%</p>
+      <p class="tile-label">The S&amp;P 500, from its March 2000 peak to its October 2002 bottom</p>
+    </div>
+    <div class="tile">
+      <p class="tile-number" data-count>−77.7%</p>
+      <p class="tile-label">Tech stocks, largest fall, 2000–2002</p>
+    </div>
+    <div class="tile">
+      <p class="tile-number" data-count>9 of 12</p>
+      <p class="tile-label">sectors were up between the March 2000 peak and the October 2002 bottom</p>
+    </div>
+    <div class="tile">
+      <p class="tile-number" data-count>12 of 12</p>
+      <p class="tile-label">sectors were down from peak to bottom in 2008, and again in 2020</p>
+    </div>
+  </div>
+
+  <p class="reveal">In 2000, most of the market held up while tech collapsed. In 2008, and again in 2020, there was nowhere to go. So, <strong>can you hide from a crash?</strong> To find out, we follow the twelve sectors of the US stock market through three crashes: 2000, 2008 and 2020.</p>
+  <p class="note reveal">One warning: our data only contains companies still listed in April 2020, so the falls of 2000 and 2008 look milder than they were (see <a href="#limits">the limits</a> and <a href="#our-data">our data</a>).</p>
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">Why was 2000 so different from 2008 and 2020? First, the three crashes.</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>02</b> Three crashes, twelve sectors</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Setup -->
+<section id="setup" class="story-section">
+  <p class="kicker">02</p>
+  <h2>Three crashes, twelve sectors</h2>
+
+  <!-- Event names and dates: data/external/events.csv (column source has the links) -->
+  <div class="crash-list reveal">
+    <p><span class="crisis-mark dotcom"></span><strong>2000, the dot-com crash.</strong> Tech stocks peaked on 10 Mar 2000. The fall went on through the 9/11 attacks and the bankruptcies of Enron (2 Dec 2001) and WorldCom (21 Jul 2002), until the market hit its bottom on 9 Oct 2002.</p>
+    <p><span class="crisis-mark gfc"></span><strong>2008, the financial crisis.</strong> The French bank BNP Paribas froze three funds on 9 Aug 2007, and Bear Stearns was rescued on 16 Mar 2008. Lehman Brothers went bankrupt on 15 Sep 2008, and the insurer AIG was bailed out the next day. A $700bn rescue plan followed on 3 Oct 2008, and the market hit its bottom on 9 Mar 2009.</p>
+    <p><span class="crisis-mark covid"></span><strong>2020, the Covid crash.</strong> The World Health Organization declared a global emergency on 30 Jan 2020 and a pandemic on 11 Mar. The US central bank cut its rates to zero on 15 Mar, then promised to buy without limit on 23 Mar, the day of the market bottom.</p>
+  </div>
+
+  <p class="reveal">The S&amp;P 500 is an index of the 500 largest US companies. <span class="look">Each line is the S&amp;P 500 set to 100 at the market peak: look at how long each one keeps falling.</span></p>
+
+  <div class="chart" data-chart="sp500_shapes" data-height="460" role="img" aria-label="Three crashes, three shapes"></div>
+
+  <!-- Source: cell 22 (S&P 500 falls, trading days, recovery dates) -->
+  <p class="reveal">Three crashes, three shapes: a slow slide, a sharp fall and a sudden crash. The S&amp;P 500 fell 47.5% over 637 trading days after 2000, and 55.2% over 355 trading days after 2007. In 2020, it lost 33.7% in only 23 trading days.</p>
+  <p class="reveal">Recovery took years. The index was back at its 2000 high only on 26 Oct 2006, and at its 2007 high on 16 Aug 2012.</p>
+
+  <p class="reveal">To see what happened inside the market, we split it into sectors. A sector is a group of companies doing the same kind of business. We use 12 standard groups, and each company gets one from its official industry code at the SEC, the US market regulator:</p>
+  <ul class="sector-list reveal">
+    <li style="--c:#0072b2"><i></i>Tech</li>
+    <li style="--c:#d55e00"><i></i>Finance</li>
+    <li style="--c:#e69f00"><i></i>Energy</li>
+    <li style="--c:#009e73"><i></i>Healthcare</li>
+    <li style="--c:#cc79a7"><i></i>Consumer durables</li>
+    <li style="--c:#56b4e9"><i></i>Utilities</li>
+    <li style="--c:#332288"><i></i>Telecom</li>
+    <li style="--c:#882255"><i></i>Chemicals</li>
+    <li style="--c:#999933"><i></i>Manufacturing</li>
+    <li style="--c:#44aa99"><i></i>Consumer staples</li>
+    <li style="--c:#aa4499"><i></i>Retail</li>
+    <li style="--c:#9c9a92"><i></i>Other, for the rest</li>
+  </ul>
+  <!-- Source: cells 18 and 36 (stocks per crash) -->
+  <p class="reveal">For each crash, we follow the most traded stocks of each sector: 311 stocks in 2000, 458 in 2008 and 660 in 2020. A sector's curve is the plain average of its stocks.</p>
+  <!-- Source: cell 46 (sector ETFs vs our sectors) -->
+  <p class="reveal">Can we trust these home-made sectors? We compared them with ETFs, funds that follow a whole sector. In 2008 and 2020, each of the nine sector ETFs moves most in step with the sector we matched it to (correlations from 0.834 to 0.980, where 1 means moving exactly together). In 2000, 7 of 9 do.</p>
+
+  <!-- Sources: cells 4, 7, 9, 11, 13, 15, 16, 19, 22 -->
+  <details id="our-data" class="measure">
+    <summary>Our data</summary>
+    <div class="measure-body">
+      <ul>
+        <li><strong>Prices:</strong> the Kaggle “Stock Market Dataset”, daily prices of NASDAQ-traded stocks and ETFs until 1 April 2020: 8,049 symbols and 28,151,758 daily rows; 5,884 stocks once ETFs are removed.</li>
+        <li><strong>Cleaning:</strong> 17,889 rows with impossible values removed; 15,183 isolated one-day jumps filtered out.</li>
+        <li><strong>Sectors:</strong> SEC industry (SIC) codes matched by ticker (2,757 stocks) or by company name (1,921), giving 4,431 stocks with a sector, 14.0% of them in “Other”. The codes are then grouped into the 12 Fama-French sectors (on this page, Business Equipment is called Tech, Money is Finance, Consumer NonDurables is Consumer staples and Shops is Retail).</li>
+        <li><strong>Stocks per crash:</strong> a price on 95% of the days, a median price of at least $5 in the year before the peak, the 20% most traded of their sector, and at least 15 per sector.</li>
+        <li><strong>Sector returns:</strong> a sector's daily return is the plain (equal-weighted) average of its stocks' daily returns; “Market” is the average over all of them.</li>
+        <li><strong>Crash dates:</strong> peaks on 10 Mar 2000 (tech peak), 9 Oct 2007 and 19 Feb 2020; bottoms on 9 Oct 2002, 9 Mar 2009 and 23 Mar 2020. Each window runs from one year before the peak to one year after the bottom (1 Apr 2020 for Covid, the end of the data, so no Covid recovery can be measured).</li>
+        <li><strong>Checks:</strong> our impact code gives the known S&amp;P 500 falls; our sectors are compared with the nine sector ETFs.</li>
+      </ul>
+      <p class="measure-link">Details in Part 1 and Part 5 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">notebook</a>.</p>
+    </div>
+  </details>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">With one curve per sector, the first question is simple: who fell the furthest?</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>03</b> Who fell the most?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Who fell the most? -->
+<section id="who-fell" class="story-section">
+  <p class="kicker">03</p>
+  <h2>Who fell the most?</h2>
+  <p class="reveal">Each crash had a different main victim. To compare sectors, we turn each one into an index worth 100 on the day of the market peak, and measure its largest fall: the biggest drop from a previous high, whenever it happened.</p>
+  <p class="reveal look">The coloured line is the sector that fell the most, black is the whole market, grey are the other sectors. Switch crashes with the buttons.</p>
+
+  <div class="chart" data-chart="sector_indices" data-height="460" role="img" aria-label="2008: Consumer durables fell the most (−73%)"></div>
+
+  <!-- Source: cell 27 (largest falls and their dates); cell 18 (Consumer durables has 15 stocks) -->
+  <p class="reveal"><strong>2000</strong> was first a tech crash. Tech lost 77.7% and Telecom 51.6%. Every other sector except Energy started its largest fall only from a high reached between March and May 2002.</p>
+  <figure class="meme" data-meme="this-is-fine"><img src="assets/memes/this-is-fine.gif" alt="This is fine meme" loading="lazy"></figure>
+  <p class="reveal"><strong>2008</strong> had no single victim. Consumer durables, a small sector, lost 73.5%, Manufacturing 70.1%, Finance 69.1% and Telecom 67.9%. The four worst are within 6 points, and the banks, where the crisis began, are only third.</p>
+  <p class="reveal"><strong>2020</strong> was the fastest. Energy lost 64.4% in 19 trading days, and every sector hit its bottom within 18 to 23 trading days of its high.</p>
+
+  <details class="measure">
+    <summary>How we measured the fall</summary>
+    <!-- Method: Part 2 (src/models/impact.py); end of the data, 1 Apr 2020: cell 4 -->
+    <div class="measure-body">
+      <ul>
+        <li>Each sector is an index worth 100 on the day of the market peak: <span class="formula">I<sub>t</sub> = 100 × ∏<sub>s ≤ t</sub> (1 + r<sub>s</sub>)</span>, where r<sub>s</sub> is the sector's daily return.</li>
+        <li>Largest fall (maximum drawdown): the largest drop from a previous high, <span class="formula">MDD = min<sub>t</sub> ( I<sub>t</sub> / max<sub>s ≤ t</sub> I<sub>s</sub> − 1 )</span>.</li>
+        <li>Fall duration: trading days from that high to the bottom. Recovery: trading days until the index is back at that high. Covid cannot recover in our data, which stops on 1 Apr 2020.</li>
+      </ul>
+      <p class="measure-link">Details in Part 2 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">notebook</a>.</p>
+    </div>
+  </details>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">The victim changes every time. So was there a sector where your money would have been safe?</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>04</b> Was any sector safe?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Was any sector safe? -->
+<section id="shelter" class="story-section">
+  <p class="kicker">04</p>
+  <h2>Was any sector safe?</h2>
+  <figure class="meme" data-meme="stonks"><img src="assets/memes/stonks.jpg" alt="Stonks meme" loading="lazy"></figure>
+  <p class="statement reveal"><span class="y dotcom">2000</span> had shelters.<br><span class="y gfc">2008</span> and <span class="y covid">2020</span> had none.</p>
+  <p class="reveal">Here we ask a simpler question than the largest fall: if you had bought at the market's top, where were you at its bottom? We call this the change <em>from peak to bottom</em>.</p>
+  <p class="reveal look">Blue cells lost money between the market's top and its bottom, yellow cells gained: compare the 2000 column with the two others.</p>
+
+  <div class="chart" data-chart="peak_to_bottom" data-height="560" role="img" aria-label="2000 had shelters, 2008 and 2020 had none"></div>
+
+  <!-- Source: cell 33 (peak to bottom); cell 30 (Healthcare vs market, largest fall) -->
+  <p class="reveal"><strong>In 2000</strong>, between the March 2000 peak and the October 2002 bottom, 9 of the 12 sectors gained, up to +55.2% for Consumer staples (food, drinks, clothing) and +33.7% for Healthcare. Only Tech (−77.7%), Telecom (−50.4%) and Other lost. The market as a whole lost 7.6%.</p>
+  <p class="reveal"><strong>In 2008</strong>, all 12 sectors lost. The least hit, Healthcare, still lost 36.6%; Consumer durables lost 73.5%. <strong>In 2020</strong>, all 12 lost again, from 31.0% for Tech, the least hit, to 62.6% for Energy.</p>
+  <p class="reveal">If one sector deserves the name “shelter”, it is Healthcare: its largest fall was smaller than the market's in all three crashes (−39.8% against −57.5% in 2008). But in 2008 and 2020, it still lost about a third.</p>
+
+  <details class="measure">
+    <summary>From peak to bottom</summary>
+    <!-- Sources: cell 33 (Healthcare +33.7% from peak to bottom), cell 30 (largest falls: Healthcare vs Market) -->
+    <div class="measure-body">
+      <ul>
+        <li>The change of a sector = its index on the market bottom date / its index on the market peak date − 1, with the crash dates of <a href="#our-data">our data</a>.</li>
+        <li>It is different from the largest fall of the previous section, which can start from a later high. In 2000, most sectors rose until early 2002: Healthcare's largest fall is −33.1%, but from peak to bottom it gained +33.7%.</li>
+        <li>Healthcare against the market, largest fall: −33.1% vs −34.1% (2000), −39.8% vs −57.5% (2008), −31.6% vs −40.3% (2020).</li>
+      </ul>
+      <p class="measure-link">Details in Part 2 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">notebook</a>.</p>
+    </div>
+  </details>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">In 2008 and 2020, no sector protected you. Could you at least have seen the crash coming, and left in time?</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>05</b> Could you get out in time?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Could you get out in time? -->
+<section id="timing" class="story-section">
+  <p class="kicker">05</p>
+  <h2>Could you get out in time?</h2>
+  <p class="reveal">There was no early warning. To see when each sector started to panic, we call a stock <em>agitated</em> when it moves more than twice as much as usual: its ups and downs over the last month are more than twice those of the last year. A sector <em>panics</em> on the first day half of its stocks are agitated. Agitated means jumpy, up or down; it does not mean losing money.</p>
+  <p class="reveal look">Each row is a sector: the darker the colour, the more of its stocks are jumpy. The black tick marks the day half of them are. Find the Lehman line.</p>
+
+  <div class="chart" data-chart="agitation" data-height="560" role="img" aria-label="2008: banks panicked only after Lehman"></div>
+
+  <!-- Source: cell 42 (first day at 50%), cell 4 (peak date), cell 18 (Utilities has 15 stocks), events.csv (Lehman, 15 Sep 2008) -->
+  <p class="reveal"><strong>In 2008</strong>, the market peaked on 9 Oct 2007, yet for almost a year no sector panicked. The only exception is Utilities on 6 Aug 2007, a short spike in a sector of 15 stocks. Finance, where the crisis started, panicked on 30 Sep 2008, 15 days after Lehman. Then the panic spread:</p>
+
+  <!-- Source: cell 42 (first day at 50%, 2008) -->
+  <ol class="timeline reveal" aria-label="First day each sector panicked in 2008">
+    <li><span class="t-date">30 Sep</span> Finance</li>
+    <li><span class="t-date">9 Oct</span> Energy</li>
+    <li><span class="t-date">13 Oct</span> Telecom</li>
+    <li><span class="t-date">14 Oct</span> Chemicals</li>
+    <li><span class="t-date">15 Oct</span> Manufacturing</li>
+    <li><span class="t-date">17 Oct</span> Healthcare</li>
+    <li><span class="t-date">28 Oct</span> Consumer staples</li>
+    <li><span class="t-date">4 Nov</span> Consumer durables, Other</li>
+  </ol>
+
+  <!-- Source: cell 42 (Tech and Retail never in 2008; 2020 from Utilities 2 Mar to Healthcare 16 Mar) -->
+  <p class="reveal">Tech and Retail never reached 50%. <strong>In 2020</strong>, all 12 sectors panicked within two weeks, from Utilities on 2 Mar 2020 to Healthcare on 16 Mar 2020.</p>
+  <p class="reveal">In both crashes, the alarm rang with the crash itself, too late to get out.</p>
+  <!-- Source: cell 42 (2000: only Utilities, 24 Jul 2002) -->
+  <p class="aside reveal"><strong>Why is 2000 not on the chart?</strong> Our alarm compares a stock's last month with its last year. In 2000, the fall was spread over two years, so the jumpiness of stocks rose slowly and almost never doubled: only Utilities ever had half its stocks agitated, on 24 Jul 2002. The chart would be empty. Our alarm catches sudden crashes, not slow slides.</p>
+
+  <details class="measure">
+    <summary>What we call agitated</summary>
+    <!-- Method: Part 4 (src/models/structure.py, vol_ratio over 21 and 252 days, threshold 2, level 50%); 2000: cell 42 -->
+    <div class="measure-body">
+      <ul>
+        <li>Volatility = standard deviation of daily returns. <span class="formula">vol_ratio = volatility over the last 21 trading days / volatility over the last 252 trading days</span>. A stock is agitated when vol_ratio &gt; 2.</li>
+        <li>We compute the share of agitated stocks per sector and per day, and the first day it reaches 50%, searched from 3 months before the market peak until one year after the bottom.</li>
+        <li>Why 2000 is missing: only Utilities crosses 50% (24 Jul 2002). A fall spread over two years raises jumpiness too slowly to double the volatility.</li>
+      </ul>
+      <p class="measure-link">Details in Part 4 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">notebook</a>.</p>
+    </div>
+  </details>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">When the panic came, it hit almost every sector at once. That is the key to the last idea: spreading your money.</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>06</b> Why didn't spreading your money help?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Why didn't spreading your money help? -->
+<section id="together" class="story-section">
+  <p class="kicker">06</p>
+  <h2>Why didn't spreading your money help?</h2>
+  <p class="reveal">After Lehman, the sector a stock belonged to stopped mattering. In 2000, the opposite happened, and that is why you could hide.</p>
+  <p class="reveal">To measure this, we use correlation: how much two stocks move in step, from −1 (opposite) to 1 (exactly together). We compare two averages: two stocks of the same sector, and two stocks of different sectors. The gap between them says how much the sector still matters.</p>
+  <p class="reveal look">Watch the gap in the lower panel after the Lehman line.</p>
+
+  <div class="guided reveal" role="group" aria-label="Guided reading of 2008">
+    <button type="button" class="step" data-step="calm"><span>1</span> The calm year</button>
+    <button type="button" class="step" data-step="lehman"><span>2</span> Lehman</button>
+    <button type="button" class="step" data-step="gap"><span>3</span> The gap closes</button>
+    <button type="button" class="step step-reset" data-step="all">Whole crash</button>
+    <p class="step-text" aria-live="polite">Follow the three steps to read 2008, or use the buttons on the chart.</p>
+  </div>
+
+  <div class="chart" data-chart="correlation" data-height="520" role="img" aria-label="2008: after Lehman, sectors stopped mattering"></div>
+
+  <!-- Source: cell 39 (correlations, gap and common factor; dates = last day of the 3-month window) -->
+  <p class="reveal"><strong>In 2008</strong>, the gap reached its highest, 0.168, on 9 Sep 2008, a week before Lehman. It then fell to 0.024 on 18 Nov 2008, against 0.068 in the calm year before the crash: two stocks of different sectors moved almost as much in step as two stocks of the same sector. Their correlation doubled, from 0.285 to 0.597.</p>
+  <p class="reveal"><strong>In 2020</strong>, the correlation between different sectors nearly tripled, from 0.224 to 0.651. The gap, already small, fell from 0.065 to 0.049.</p>
+  <p class="reveal"><strong>In 2000</strong>, the opposite. The gap widened to 0.187 on 6 Dec 2000 (0.099 in the calm year), because tech moved away from the rest. The correlation between sectors peaked only at the very end, at 0.416 on 17 Oct 2002. That is why avoiding tech worked in 2000.</p>
+
+  <!-- Source: cell 39 (common factor share, calm mean -> most extreme value) -->
+  <div class="big-stat reveal">
+    <p class="big-stat-numbers"><span data-count>62%</span><span class="slash">/</span><span data-count>68%</span></p>
+    <p>One number sums up the whole market. A single common force drives 62% of all stock moves at the worst of 2008, and 68% in March 2020, against 32% and 27% in the calm years. In 2000, it only went from 16% to 47%.</p>
+  </div>
+
+  <details class="measure">
+    <summary>Correlation and the common factor</summary>
+    <!-- Method: Part 3 (src/models/structure.py, window 63, step 5); stocks per crash: cell 36 -->
+    <div class="measure-body">
+      <ul>
+        <li>Correlation of daily returns between two stocks over a sliding window of 63 trading days (about 3 months), moved 5 days at a time; averaged over all pairs of the same sector and over all pairs of different sectors (a stock with itself excluded). Dates are the last day of a window.</li>
+        <li>Calm = mean over the year before the peak; crisis = the most extreme value from the peak to one year after the bottom.</li>
+        <li>Common factor: the share of the variance of all stocks explained by the first principal component = largest eigenvalue of the correlation matrix / number of stocks.</li>
+        <li>Same stocks as the rest of the page (311, 458 and 660).</li>
+      </ul>
+      <p class="measure-link">Details in Part 3 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">notebook</a>.</p>
+    </div>
+  </details>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">So, can you hide from a crash?</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>07</b> So, can you hide from a crash?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Answer -->
+<section id="answer" class="story-section">
+  <p class="kicker">07</p>
+  <h2>So, can you hide from a crash?</h2>
+  <p class="reveal">Only when the crash belongs to one sector. In 2000, the crash was a tech crash, and most sectors were a shelter. In 2008 and 2020, the crash hit the whole market: every sector fell, and stocks of different sectors moved as one. Neither picking a sector, nor leaving early, nor spreading your money helped.</p>
+  <p class="reveal">One thing stayed constant: Healthcare was always the least bad. It was never safe.</p>
+
+  <!-- Sources: cells 22, 27 and 33 -->
+  <div class="verdicts reveal" aria-label="The three crashes compared">
+    <div class="v-labels" aria-hidden="true">
+      <span></span>
+      <span>Could you hide?</span>
+      <span>Main victim<br><small>largest fall</small></span>
+      <span>From peak to bottom</span>
+      <span>Speed of the fall<br><small>S&amp;P 500</small></span>
+    </div>
+    <article class="v-col dotcom">
+      <p class="v-year"><span>2000</span></p>
+      <p class="v-verdict" data-label="Could you hide?"><b>Yes</b> by avoiding tech</p>
+      <p class="v-cell" data-label="Main victim (largest fall)"><b>−77.7%</b> Tech</p>
+      <p class="v-cell" data-label="From peak to bottom"><b>9 of 12</b> sectors up; best, Consumer staples, +55.2%</p>
+      <p class="v-cell" data-label="Speed of the fall (S&amp;P 500)"><b>637</b> trading days</p>
+    </article>
+    <article class="v-col gfc">
+      <p class="v-year"><span>2008</span></p>
+      <p class="v-verdict" data-label="Could you hide?"><b>No</b></p>
+      <p class="v-cell" data-label="Main victim (largest fall)"><b>−73.5%</b> Consumer durables; banks third, −69.1%</p>
+      <p class="v-cell" data-label="From peak to bottom"><b>12 of 12</b> sectors down; least hit, Healthcare, −36.6%</p>
+      <p class="v-cell" data-label="Speed of the fall (S&amp;P 500)"><b>355</b> trading days</p>
+    </article>
+    <article class="v-col covid">
+      <p class="v-year"><span>2020</span></p>
+      <p class="v-verdict" data-label="Could you hide?"><b>No</b></p>
+      <p class="v-cell" data-label="Main victim (largest fall)"><b>−64.4%</b> Energy, in 19 trading days</p>
+      <p class="v-cell" data-label="From peak to bottom"><b>12 of 12</b> sectors down; least hit, Tech, −31.0%</p>
+      <p class="v-cell" data-label="Speed of the fall (S&amp;P 500)"><b>23</b> trading days</p>
+    </article>
+  </div>
+
+  <!-- Game values: change from market peak to market bottom, cell 33 -->
+  <div class="game game-rematch" data-game="gfc">
+    <p class="game-date">Try again. 9 October 2007, the market is at its top.</p>
+    <p class="game-prompt">You have <strong>$10,000</strong>. Where do you put it this time?</p>
+    <div class="game-switch" role="group" aria-label="Choose the crash">
+      <button type="button" data-crisis="gfc" aria-pressed="true">2008</button>
+      <button type="button" data-crisis="covid" aria-pressed="false">2020</button>
+    </div>
+    <div class="game-tiles" role="group" aria-label="Choose where to put your money"></div>
+    <div class="game-result" aria-live="polite"></div>
+  </div>
+
+  <div class="break">
+    <div class="break-pin">
+      <p class="transition">These answers come with limits.</p>
+      <div class="break-bar" aria-hidden="true"><i></i></div>
+      <p class="break-next" aria-hidden="true"><span>Up next</span> <b>08</b> What our data cannot say</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Limits -->
+<section id="limits" class="story-section">
+  <p class="kicker">08</p>
+  <h2>What our data cannot say</h2>
+  <p class="reveal">Our numbers describe sectors of surviving US companies, weighted equally.</p>
+  <!-- Sources: cell 50 (limits), cell 20 (our market −7.6%), cell 22 (S&P 500 −47.5%), cell 18 (15 stocks), cell 15 (14.0% Other) -->
+  <ul class="limits reveal">
+    <li><strong>Survivor bias.</strong> The data only contains companies still listed in 2020. Companies that died in 2000 or 2008, Lehman Brothers for example, are missing, so those falls are too mild and recoveries look faster.</li>
+    <li><strong>Equal weights.</strong> A sector is the plain average of its stocks, so a small company counts as much as Apple. This is one reason our market lost only 7.6% from the 2000 peak to the 2002 bottom, while the S&amp;P 500 lost 47.5%.</li>
+    <li><strong>Small sectors.</strong> Several sectors have only 15 stocks, so a few stocks can move them.</li>
+    <li><strong>Today's industry codes.</strong> Each company has its current code, which may differ from the one it had at the time. “Other” (14.0% of the stocks) mixes unrelated firms, so we never name it as a victim or a shelter.</li>
+    <li><strong>A short-term alarm.</strong> The agitation measure compares one month with one year: it misses slow falls like 2000, and a usually calm stock can cross it with small moves.</li>
+    <li><strong>No Covid recovery.</strong> The data stops on 1 April 2020, one week after the bottom.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <p class="footer-title">CRASH</p>
+    <table class="team">
+      <thead><tr><th>Role</th><th>Member</th><th>Contribution</th></tr></thead>
+      <tbody>
+        <tr><td>1. Data pipeline</td><td>Thomas Claux</td><td>Panel of stocks per crash, Fama-French sectors, sector returns, data loader</td></tr>
+        <tr><td>2. Impact</td><td>Léon Lhuillier</td><td>Crash dates, drawdowns, fall and recovery times, S&amp;P 500 check</td></tr>
+        <tr><td>3. Cohesion and chronology</td><td>Evan Chazallon</td><td>Correlations within and across sectors, common factor, agitation and panic order</td></tr>
+        <tr><td>4. Data story</td><td>Léonard Amsler</td><td>Story plan, website and chart export, price cleaning</td></tr>
+        <tr><td>5. Style and validation</td><td>Andrea Montoneri</td><td>Chart style, comparison with the sector ETFs</td></tr>
+      </tbody>
+    </table>
+    <p class="footer-label">Links</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23">Analysis repository</a></li>
+      <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">Results notebook</a></li>
+      <li><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset (Kaggle)</a></li>
+      <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/data/external/events.csv">Event sources</a></li>
+    </ul>
+    <p class="footer-line">EPFL CS-401 Applied Data Analysis, fall 2026, Group 23.</p>
+  </div>
+</footer>
+
 </body>
 </html>
