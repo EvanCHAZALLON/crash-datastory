@@ -129,8 +129,13 @@
   </ul>
   <!-- Source: cells 18 and 36 (stocks per crash) -->
   <p class="reveal">For each crash, we follow the most traded stocks of each sector: 311 stocks in 2000, 458 in 2008 and 660 in 2020. A sector's curve is the plain average of its stocks.</p>
-  <!-- Source: cell 46 (sector ETFs vs our sectors) -->
-  <p class="reveal">Can we trust these home-made sectors? We compared them with ETFs, funds that follow a whole sector. In 2008 and 2020, each of the nine sector ETFs moves most in step with the sector we matched it to (correlations from 0.834 to 0.980, where 1 means moving exactly together). In 2000, 7 of 9 do.</p>
+  <!-- Source: cell 46 (sector ETFs vs our sectors) and its findings, cell 47 -->
+  <p class="reveal">Can we trust these home-made sectors? We compared them with ETFs, funds that follow a whole sector. <span class="look">Each panel is one sector fund (black) against our matching sector (colour), both worth 100 on the first day: the closer the two lines move, the better our sector.</span></p>
+
+  <div class="chart" data-chart="etf_vs_sector" data-height="640" role="img" aria-label="Our sectors move like the official sector funds"></div>
+
+  <p class="reveal">In 2008 and 2020, each of the nine sector ETFs moves most in step with the sector we matched it to (correlations of daily returns from 0.834 to 0.980, where 1 means moving exactly together). In 2000, 7 of 9 do.</p>
+  <p class="reveal">The levels differ more than the daily moves: in 2000–2003, most of our sector curves end well above their fund, which fits two limits of our data, the missing failed companies and the equal weights (see <a href="#limits">the limits</a>).</p>
 
   <!-- Sources: cells 4, 7, 9, 11, 13, 15, 16, 19, 22 -->
   <details id="our-data" class="measure">

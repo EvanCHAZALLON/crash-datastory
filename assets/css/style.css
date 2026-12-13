@@ -227,24 +227,28 @@ p.look { padding-left: 14px; border-left: 2px solid var(--axis); }
 .game-date { margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; letter-spacing: 0; color: var(--accent); }
 .game-prompt { margin: 0 0 28px; font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; }
 
-.game-tiles { display: flex; flex-wrap: wrap; gap: 10px; }
-.game-tile { --c: var(--ink); font: inherit; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 15px; cursor: pointer;
-  color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 12px;
-  transition: border-color 0.2s, background-color 0.2s, opacity 0.3s; }
-.game-tile .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
-.game-tile:hover:not(:disabled), .game-tile:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, #fff); }
-.game-tile.picked { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, #fff); font-weight: 700; }
+/* Tile mosaic: each tile is as wide as its name is long, and every row is filled edge to edge */
+.game-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.game-tile { --c: var(--ink); --len: 8; --mix: 35%; flex: var(--len) 1 calc(var(--len) * 0.62em + 56px); min-height: 78px; font: inherit; font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; padding: 12px 14px; cursor: pointer; text-align: center;
+  color: var(--ink); background-color: color-mix(in srgb, var(--c) var(--mix), #fff); border: none; border-radius: 10px;
+  transition: background-color 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease), opacity 0.6s var(--ease); }
+.game-tile .label { line-height: 1.2; }
+.game-tile:hover:not(:disabled), .game-tile:focus-visible { --mix: 55%; transform: translateY(-2px); }
+.game-tile.picked { --mix: 55%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); font-weight: 700; }
 .game-tile:disabled { cursor: default; }
-.game.played .game-tile:not(.picked) { opacity: 0.35; }
+.game.played .game-tile:not(.picked) { opacity: 0.3; }
 
-/* "Spread it evenly": all the sector colours side by side */
-.game-tile.spread { flex-basis: 100%; justify-content: center; font-weight: 700; padding: 14px 18px; margin-top: 6px; }
+/* "Spread it evenly": a full-width tile with all the sector colours side by side */
+.game-tile.spread { --c: var(--surface); --mix: 100%; flex: 1 1 100%; min-height: 0; gap: 12px; font-weight: 700; padding: 15px 18px; margin-top: 2px; border: 1px solid var(--axis); }
+.game-tile.spread:hover:not(:disabled), .game-tile.spread:focus-visible { --mix: 100%; border-color: var(--ink); }
+.game-tile.spread.picked { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
 .game-tile.spread .dots { display: inline-flex; gap: 3px; }
 .game-tile.spread .dots i { width: 7px; height: 7px; border-radius: 50%; }
 
 /* Buttons fade in one by one when the game comes into view */
 .js .game .game-tile { opacity: 0; }
-.js .game.in .game-tile { opacity: 1; transition: border-color 0.2s, background-color 0.2s, opacity 0.5s ease calc(var(--i, 0) * 40ms); }
+.js .game.in .game-tile { opacity: 1; transition: background-color 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.45s var(--ease), opacity 0.6s var(--ease) calc(var(--i, 0) * 50ms); }
 .js .game.in.played .game-tile:not(.picked) { opacity: 0.35; transition-delay: 0s; }
 
 .game-switch { display: inline-flex; margin: 0 0 22px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--axis); }
@@ -282,7 +286,7 @@ p.look { padding-left: 14px; border-left: 2px solid var(--axis); }
 @media (max-width: 560px) {
   .game { padding: 32px 20px 28px; }
   .game-prompt { font-size: 24px; }
-  .game-tile { font-size: 14px; padding: 10px 15px 10px 13px; }
+  .game-tile { font-size: 14px; min-height: 64px; padding: 10px 12px; }
   .result-money { font-size: 56px; }
   .bar-row { grid-template-columns: 9.4em 1fr 4em; font-size: 12px; }
 }

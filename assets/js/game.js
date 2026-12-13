@@ -1,18 +1,19 @@
 // The hiding game: pick a sector at the market peak, see what $10,000 became at the market bottom.
 // Values are the changes from the market peak to the market bottom (notebook, Part 2, cell 33).
 
+// Order chosen so that long and short names share each row of the tile mosaic
 const SECTORS = [
+  {name: "Consumer staples", color: "#44aa99"},
   {name: "Tech", color: "#0072b2"},
   {name: "Finance", color: "#d55e00"},
   {name: "Healthcare", color: "#009e73"},
   {name: "Energy", color: "#e69f00"},
+  {name: "Manufacturing", color: "#999933"},
   {name: "Retail", color: "#aa4499"},
   {name: "Utilities", color: "#56b4e9"},
+  {name: "Consumer durables", color: "#cc79a7"},
   {name: "Telecom", color: "#332288"},
   {name: "Chemicals", color: "#882255"},
-  {name: "Manufacturing", color: "#999933"},
-  {name: "Consumer staples", color: "#44aa99"},
-  {name: "Consumer durables", color: "#cc79a7"},
 ];
 const SPREAD = {name: "Market", label: "Spread it evenly across all stocks", color: "#0b0b0b"};
 
@@ -158,7 +159,8 @@ function setup(game, crisis) {
       tile.innerHTML = `<span class="dots">${dots}</span><span>${sector.label}</span>`;
     } else {
       tile.style.setProperty("--c", sector.color);
-      tile.innerHTML = `<span class="dot"></span><span>${sector.name}</span>`;
+      tile.style.setProperty("--len", sector.name.length);  // tile width follows the length of the name
+      tile.innerHTML = `<span class="label">${sector.name}</span>`;
     }
     tile.addEventListener("click", () => play(game, crisis, sector.name));
     tiles.appendChild(tile);
