@@ -31,8 +31,8 @@ const PEAK_TO_BOTTOM = {
 
 const CRASHES = {
   dotcom: {start: "10 March 2000. The market is at its top.", peak: "10 Mar 2000", bottom: "9 Oct 2002"},
-  gfc: {start: "Try again. 9 October 2007, the market is at its top.", peak: "9 Oct 2007", bottom: "9 Mar 2009"},
-  covid: {start: "Try again. 19 February 2020, the market is at its top.", peak: "19 Feb 2020", bottom: "23 Mar 2020"},
+  gfc: {start: "Have you learned the lesson? Where would you invest your money on 9 October 2007?", peak: "9 Oct 2007", bottom: "9 Mar 2009"},
+  covid: {start: "Have you learned the lesson? Where would you invest your money on 19 February 2020?", peak: "19 Feb 2020", bottom: "23 Mar 2020"},
 };
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
