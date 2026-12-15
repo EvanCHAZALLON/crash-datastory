@@ -132,7 +132,7 @@ const STEPS = {
     text: "Lehman Brothers goes bankrupt on 15 Sep 2008. Both lines jump: stocks start moving together, whatever their sector.",
   },
   gap: {
-    range: ["2008-08-01", "2009-03-31"],
+    range: ["2008-06-01", "2009-03-31"],  // starts early enough to leave room for the Lehman caption, left of its line
     text: "In the lower panel, the gap falls from 0.168 on 9 Sep 2008 to 0.024 on 18 Nov 2008: the sector no longer matters.",
   },
   all: {
