@@ -11,7 +11,7 @@ Analysis, code and results notebook: [epfl-ada/ada2026-ada-2026-project-group-23
 ├── assets
 │   ├── css/style.css       colours and fonts of src/utils/plot.py
 │   └── js
-│       ├── charts.js       draws each chart from its JSON file
+│       ├── charts.js       draws each chart from its JSON file, wraps long hover texts
 │       ├── game.js         the "where would you hide your $10,000?" game
 │       └── main.js         progress bar, navigation, reveals, guided reading
 └── data/charts             the five Plotly charts, exported by Part 6 of the notebook
