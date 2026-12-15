@@ -125,7 +125,7 @@ document.querySelectorAll("details.measure").forEach((details) => {
 const STEPS = {
   calm: {
     range: ["2006-12-01", "2007-10-31"],
-    text: "The calm year before the crash: the blue line (same sector) stays above the orange one (different sectors). The sector a stock belongs to matters.",
+    text: "The calm year before the crash: the blue line (same sector) stays above the orange one (different sectors). A stock's sector matters.",
   },
   lehman: {
     range: ["2008-05-01", "2009-01-31"],
