@@ -146,7 +146,7 @@
       <ul>
         <li><strong>Prices:</strong> the Kaggle “Stock Market Dataset”, daily prices of NASDAQ-traded stocks and ETFs until 1 April 2020: 8,049 symbols and 28,151,758 daily rows; 5,884 stocks once ETFs are removed.</li>
         <li><strong>Cleaning:</strong> 17,889 rows with impossible values removed; 15,183 isolated one-day jumps filtered out.</li>
-        <li><strong>Sectors:</strong> SEC industry (SIC) codes matched by ticker (2,757 stocks) or by company name (1,921), giving 4,431 stocks with a sector, 14.0% of them in “Other”. The codes are then grouped into the 12 Fama-French sectors (on this page, Business Equipment is called Tech, Money is Finance, Consumer NonDurables is Consumer staples and Shops is Retail).</li>
+        <li><strong>Sectors:</strong> SEC industry (SIC) codes, read from the company files of the SEC's <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR database</a> and matched by ticker (2,757 stocks) or by company name (1,921), giving 4,431 stocks with a sector, 14.0% of them in “Other”. The codes are then grouped into the 12 Fama-French sectors (on this page, Business Equipment is called Tech, Money is Finance, Consumer NonDurables is Consumer staples and Shops is Retail).</li>
         <li><strong>Stocks per crash:</strong> a price on 95% of the days, a median price of at least $5 in the year before the peak, the 20% most traded of their sector, and at least 15 per sector.</li>
         <li><strong>Sector returns:</strong> a sector's daily return is the plain (equal-weighted) average of its stocks' daily returns; “Market” is the average over all of them.</li>
         <li><strong>Crash dates:</strong> peaks on 10 Mar 2000 (tech peak), 9 Oct 2007 and 19 Feb 2020; bottoms on 9 Oct 2002, 9 Mar 2009 and 23 Mar 2020. Each window runs from one year before the peak to one year after the bottom (1 Apr 2020 for Covid, the end of the data, so no Covid recovery can be measured).</li>
@@ -446,6 +446,7 @@
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23">Analysis repository</a></li>
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">Results notebook</a></li>
       <li><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset (Kaggle)</a></li>
+      <li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SIC codes (SEC EDGAR)</a></li>
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/data/external/events.csv">Event sources</a></li>
     </ul>
     <p class="footer-line">EPFL CS-401 Applied Data Analysis, fall 2026, Group 23.</p>
