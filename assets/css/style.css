@@ -180,13 +180,25 @@ p.look { padding-left: 14px; border-left: 2px solid var(--axis); }
 .step-reset { padding-left: 14px; color: var(--ink-secondary); }
 .step-text { flex-basis: 100%; margin: 10px 0 0; min-height: 3.2em; font-size: 15px; color: var(--ink-secondary); }
 
-/* ---------- Big stat ---------- */
+/* ---------- Big stat: one number, in the calm year and at the worst of each crash ---------- */
 
-.big-stat { margin: 40px 0; padding: 28px 0; border-top: 1px solid var(--axis); border-bottom: 1px solid var(--axis); display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
-.big-stat-numbers { margin: 0; font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; }
-.big-stat-numbers .slash { color: var(--axis); margin: 0 6px; font-weight: 400; }
-.big-stat p:last-child { margin: 0; font-size: 16px; color: var(--ink-secondary); }
-@media (max-width: 600px) { .big-stat { grid-template-columns: 1fr; gap: 14px; } .big-stat-numbers { font-size: 46px; } }
+.big-stat { margin: 40px 0; padding: 26px 0 6px; border-top: 1px solid var(--axis); border-bottom: 1px solid var(--axis); }
+.big-stat p { font-size: 16px; color: var(--ink-secondary); }
+.big-stat .big-stat-legend { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.big-stat-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 24px; font-variant-numeric: tabular-nums; }
+.big-stat-numbers p { margin: 0; padding-left: 14px; border-left: 3px solid var(--c); line-height: 1.1; white-space: nowrap; }
+.big-stat-numbers .dotcom { --c: var(--dotcom); }
+.big-stat-numbers .gfc { --c: var(--gfc); }
+.big-stat-numbers .covid { --c: var(--covid); }
+.big-stat-numbers span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.big-stat-numbers i { font-style: normal; font-size: 20px; color: var(--muted); }
+.big-stat-numbers b { font-size: 46px; letter-spacing: -0.04em; color: var(--ink); }
+@media (max-width: 600px) {
+  .big-stat-numbers { gap: 10px; }
+  .big-stat-numbers p { padding-left: 10px; }
+  .big-stat-numbers i { display: block; margin-bottom: 4px; font-size: 16px; }
+  .big-stat-numbers b { font-size: 34px; }
+}
 
 /* ---------- Timeline (section 5) ---------- */
 

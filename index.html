@@ -47,8 +47,9 @@
 <!-- 1. Hook -->
 <section id="hook" class="story-section">
   <p class="kicker">01</p>
-  <h2>Where would you have hidden your savings?</h2>
-  <p>Imagine you had put your savings in US stocks at the top of the market, in March 2000. You could not stop the crash that was coming, but you could choose where your money sat. Make your choice.</p>
+  <h2>March 2000: where would you put your savings?</h2>
+  <p>We are in March 2000. The internet is new, and for years investors have bought anything connected to it: the Nasdaq, the index of tech stocks, has just reached its highest level ever. Nobody knows it yet, but this is the top. The bubble is about to burst, in what will be called the dot-com crash.</p>
+  <p>You cannot stop the crash that is coming, but you can choose where your money sits. Make your choice.</p>
 
   <!-- Game values: change from market peak to market bottom, cell 33; dollars = 10,000 x (1 + change) -->
   <div class="game" data-game="dotcom">
@@ -59,7 +60,8 @@
   </div>
 
   <!-- Sources: cell 22 (S&P 500), cell 27 (Tech largest fall), cell 33 (sectors up or down from peak to bottom) -->
-  <p class="reveal">Now the real numbers behind the game. The first two are the 2000 crash everyone remembers. The last two say where your money really was, in 2000 and in the two crashes that followed.</p>
+  <p class="reveal">Two and a half years later, in October 2002, the market hit its bottom. From its March 2000 peak, the S&amp;P 500, the index of the 500 largest US companies, had lost 47.5%: $10,000 had become $5,250. In tech stocks, $10,000 had become $2,230.</p>
+  <p class="reveal">The four numbers below sum it up. The first two measure the 2000 crash everyone remembers: how far the S&amp;P 500 and tech stocks fell. The last two count how many of the twelve sectors were hit, in 2000 and then in the two crashes that followed.</p>
 
   <figure class="meme" data-meme="not-stonks"><img src="assets/memes/not-stonks-web.jpg" alt="Not stonks meme" loading="lazy"></figure>
   <div class="hook-tiles">
@@ -144,7 +146,7 @@
       <ul>
         <li><strong>Prices:</strong> the Kaggle “Stock Market Dataset”, daily prices of NASDAQ-traded stocks and ETFs until 1 April 2020: 8,049 symbols and 28,151,758 daily rows; 5,884 stocks once ETFs are removed.</li>
         <li><strong>Cleaning:</strong> 17,889 rows with impossible values removed; 15,183 isolated one-day jumps filtered out.</li>
-        <li><strong>Sectors:</strong> SEC industry (SIC) codes matched by ticker (2,757 stocks) or by company name (1,921), giving 4,431 stocks with a sector, 14.0% of them in “Other”. The codes are then grouped into the 12 Fama-French sectors (on this page, Business Equipment is called Tech, Money is Finance, Consumer NonDurables is Consumer staples and Shops is Retail).</li>
+        <li><strong>Sectors:</strong> SEC industry (SIC) codes, read from the company files of the SEC's <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR database</a> and matched by ticker (2,757 stocks) or by company name (1,921), giving 4,431 stocks with a sector, 14.0% of them in “Other”. The codes are then grouped into the 12 Fama-French sectors (on this page, Business Equipment is called Tech, Money is Finance, Consumer NonDurables is Consumer staples and Shops is Retail).</li>
         <li><strong>Stocks per crash:</strong> a price on 95% of the days, a median price of at least $5 in the year before the peak, the 20% most traded of their sector, and at least 15 per sector.</li>
         <li><strong>Sector returns:</strong> a sector's daily return is the plain (equal-weighted) average of its stocks' daily returns; “Market” is the average over all of them.</li>
         <li><strong>Crash dates:</strong> peaks on 10 Mar 2000 (tech peak), 9 Oct 2007 and 19 Feb 2020; bottoms on 9 Oct 2002, 9 Mar 2009 and 23 Mar 2020. Each window runs from one year before the peak to one year after the bottom (1 Apr 2020 for Covid, the end of the data, so no Covid recovery can be measured).</li>
@@ -294,7 +296,7 @@
 <section id="together" class="story-section">
   <p class="kicker">06</p>
   <h2>Why didn't spreading your money help?</h2>
-  <p class="reveal">After Lehman, the sector a stock belonged to stopped mattering. In 2000, the opposite happened, and that is why you could hide.</p>
+  <p class="reveal">After Lehman, all stocks moved together, whatever their sector. In 2000, the opposite happened: sectors moved apart, and that is why you could hide.</p>
   <p class="reveal">To measure this, we use correlation: how much two stocks move in step, from −1 (opposite) to 1 (exactly together). We compare two averages: two stocks of the same sector, and two stocks of different sectors. The gap between them says how much the sector still matters.</p>
   <p class="reveal look">Watch the gap in the lower panel after the Lehman line.</p>
 
@@ -315,8 +317,14 @@
 
   <!-- Source: cell 39 (common factor share, calm mean -> most extreme value) -->
   <div class="big-stat reveal">
-    <p class="big-stat-numbers"><span data-count>62%</span><span class="slash">/</span><span data-count>68%</span></p>
-    <p>One number sums up the whole market. A single common force drives 62% of all stock moves at the worst of 2008, and 68% in March 2020, against 32% and 27% in the calm years. In 2000, it only went from 16% to 47%.</p>
+    <p>One number sums up the whole market: the share of all stock moves that comes from a single force pushing every stock the same way, whatever its sector.</p>
+    <p class="big-stat-legend">Average of the year before the crash → worst of the crash</p>
+    <div class="big-stat-numbers">
+      <p class="dotcom"><span>2000</span><i>16% →</i> <b data-count>47%</b></p>
+      <p class="gfc"><span>2008</span><i>32% →</i> <b data-count>62%</b></p>
+      <p class="covid"><span>2020</span><i>27% →</i> <b data-count>68%</b></p>
+    </div>
+    <p>At the worst of 2008 and 2020, this common force drove about two thirds of all stock moves, against less than a third in the calm year before. In 2000 it rose too, but stayed under half.</p>
   </div>
 
   <details class="measure">
@@ -383,8 +391,8 @@
 
   <!-- Game values: change from market peak to market bottom, cell 33 -->
   <div class="game game-rematch" data-game="gfc">
-    <p class="game-date">Try again. 9 October 2007, the market is at its top.</p>
-    <p class="game-prompt">You have <strong>$10,000</strong>. Where do you put it this time?</p>
+    <p class="game-date">Have you learned the lesson? Where would you invest your money on 9 October 2007?</p>
+    <p class="game-prompt">The market is at its top again. You have <strong>$10,000</strong>.</p>
     <div class="game-switch" role="group" aria-label="Choose the crash">
       <button type="button" data-crisis="gfc" aria-pressed="true">2008</button>
       <button type="button" data-crisis="covid" aria-pressed="false">2020</button>
@@ -422,7 +430,7 @@
 
 <footer id="footer">
   <div class="footer-inner">
-    <p class="footer-title">CRASH</p>
+    <p class="footer-title">CRASH's team</p>
     <table class="team">
       <thead><tr><th>Role</th><th>Member</th><th>Contribution</th></tr></thead>
       <tbody>
@@ -438,6 +446,7 @@
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23">Analysis repository</a></li>
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/results.ipynb">Results notebook</a></li>
       <li><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset (Kaggle)</a></li>
+      <li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SIC codes (SEC EDGAR)</a></li>
       <li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-23/blob/main/data/external/events.csv">Event sources</a></li>
     </ul>
     <p class="footer-line">EPFL CS-401 Applied Data Analysis, fall 2026, Group 23.</p>
